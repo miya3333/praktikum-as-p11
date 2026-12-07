@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+database/*.db
+!database/smartpos.db
+backups/*.db
+!backups/contoh_backup_smartpos.db
+exports/*.xlsx
+!exports/contoh_laporan_penjualan.xlsx

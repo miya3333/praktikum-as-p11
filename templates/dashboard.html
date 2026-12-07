@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading heading-row">
+  <div><span class="eyebrow">RINGKASAN TOKO</span><h1>Dashboard</h1><p>Pantau stok, transaksi, dan performa penjualan dari satu tempat.</p></div>
+  <a class="button button-primary" href="{{ url_for('kasir') }}"><span>＋</span> Transaksi Baru</a>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">Total Jenis Produk</span><span class="stat-symbol symbol-blue">▤</span></div><strong class="stat-value">{{ stats.total_produk }}</strong><span class="stat-note">Produk terdaftar</span></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">Total Stok</span><span class="stat-symbol symbol-purple">▦</span></div><strong class="stat-value">{{ stats.total_stok }}</strong><span class="stat-note">Unit tersedia</span></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">Transaksi Hari Ini</span><span class="stat-symbol symbol-orange">◷</span></div><strong class="stat-value">{{ today_stats.jumlah }}</strong><span class="stat-note">Transaksi tercatat</span></article>
+  <article class="stat-card"><div class="stat-top"><span class="stat-label">Pendapatan Hari Ini</span><span class="stat-symbol symbol-green">Rp</span></div><strong class="stat-value stat-currency">{{ today_stats.pendapatan|rupiah }}</strong><span class="stat-note">Total penjualan hari ini</span></article>
+</section>
+
+<section class="content-grid dashboard-grid-top">
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Lima Produk Terlaris</h2><p>Berdasarkan total unit yang terjual</p></div><span class="panel-tag">TOP 5</span></div>
+    {% if best_sellers %}
+    <div class="table-wrap"><table><thead><tr><th>Produk</th><th class="text-right">Terjual</th><th class="text-right">Pendapatan</th></tr></thead><tbody>
+      {% for p in best_sellers %}<tr><td><div class="product-cell"><span class="rank rank-{{ loop.index }}">{{ loop.index }}</span><span><strong>{{ p.nama_produk }}</strong><small>{{ p.kode_produk }}</small></span></div></td><td class="text-right"><strong>{{ p.total_terjual }}</strong> unit</td><td class="text-right">{{ p.total_pendapatan|rupiah }}</td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty-state"><span class="empty-icon">▤</span><strong>Belum ada data produk</strong><p>Tambahkan produk untuk mulai melihat performa penjualan.</p></div>{% endif %}
+  </article>
+  <article class="panel">
+    <div class="panel-heading"><div><h2>Perlu Perhatian</h2><p>Produk dengan stok lima unit atau kurang</p></div><a class="text-link" href="{{ url_for('produk', stok_rendah='on') }}">Lihat produk</a></div>
+    {% if low_stock %}<div class="simple-list">{% for p in low_stock %}<div class="list-row"><span class="list-avatar">{{ p.nama_produk[:1]|upper }}</span><span class="list-main"><strong>{{ p.nama_produk }}</strong><small>{{ p.nama_kategori }}</small></span><span class="stock-pill {% if p.stok == 0 %}stock-empty{% endif %}">{{ p.stok }} unit</span></div>{% endfor %}</div>
+    {% else %}<div class="empty-state compact"><span class="empty-icon">✓</span><strong>Stok aman</strong><p>Tidak ada produk dengan stok rendah.</p></div>{% endif %}
+  </article>
+</section>
+
+<article class="panel panel-spaced">
+  <div class="panel-heading"><div><h2>Transaksi Terbaru</h2><p>Lima transaksi terakhir yang tercatat</p></div><a class="text-link" href="{{ url_for('transaksi') }}">Lihat semua transaksi →</a></div>
+  {% if latest %}<div class="table-wrap"><table><thead><tr><th>Kode Transaksi</th><th>Tanggal</th><th class="text-right">Total</th><th class="text-right">Aksi</th></tr></thead><tbody>{% for t in latest %}<tr><td><strong>{{ t.kode_transaksi }}</strong></td><td>{{ t.tanggal_transaksi }}</td><td class="text-right">{{ t.total_harga|rupiah }}</td><td class="text-right"><a class="button button-small button-outline" href="{{ url_for('transaksi_detail', transaction_id=t.id) }}">Detail</a></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<div class="empty-state compact"><span class="empty-icon">◷</span><strong>Belum ada transaksi</strong><p>Transaksi yang selesai akan muncul di bagian ini.</p></div>{% endif %}
+</article>
+{% endblock %}

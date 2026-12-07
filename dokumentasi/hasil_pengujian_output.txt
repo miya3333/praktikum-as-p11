@@ -1,0 +1,33 @@
+test_backup_can_be_created_and_downloaded (test_app.SmartPOSTestCase.test_backup_can_be_created_and_downloaded) ... ok
+test_best_seller_query_uses_sales_quantities (test_app.SmartPOSTestCase.test_best_seller_query_uses_sales_quantities) ... ok
+test_checkout_multiple_products_and_reduce_stock (test_app.SmartPOSTestCase.test_checkout_multiple_products_and_reduce_stock) ... ok
+test_dashboard_and_all_main_pages_open (test_app.SmartPOSTestCase.test_dashboard_and_all_main_pages_open) ... ok
+test_detail_keeps_snapshot_name_and_price (test_app.SmartPOSTestCase.test_detail_keeps_snapshot_name_and_price) ... ok
+test_excel_export_has_three_sheets_and_product_recap (test_app.SmartPOSTestCase.test_excel_export_has_three_sheets_and_product_recap) ... ok
+test_insufficient_payment_rejects_checkout (test_app.SmartPOSTestCase.test_insufficient_payment_rejects_checkout) ... ok
+test_insufficient_stock_rejects_checkout (test_app.SmartPOSTestCase.test_insufficient_stock_rejects_checkout) ... ok
+test_price_range_filter (test_app.SmartPOSTestCase.test_price_range_filter) ... ok
+test_product_create_duplicate_edit_and_delete (test_app.SmartPOSTestCase.test_product_create_duplicate_edit_and_delete) ... ok
+test_rollback_reverts_header_details_and_stock_after_mid_transaction_error (test_app.SmartPOSTestCase.test_rollback_reverts_header_details_and_stock_after_mid_transaction_error) ... ok
+test_search_and_category_filter (test_app.SmartPOSTestCase.test_search_and_category_filter) ... ok
+test_seed_can_run_repeatedly_without_duplicates (test_app.SmartPOSTestCase.test_seed_can_run_repeatedly_without_duplicates) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.344s
+
+OK
+Database siap: /tmp/tmpq6bp69x2/test_smartpos.db
+Database siap: /tmp/tmp__p7c23b/test_smartpos.db
+Database siap: /tmp/tmpqbfwj3dd/test_smartpos.db
+Database siap: /tmp/tmpcmkokl36/test_smartpos.db
+Database siap: /tmp/tmp85dx4d4z/test_smartpos.db
+Database siap: /tmp/tmpedhsf7zx/test_smartpos.db
+Database siap: /tmp/tmpuuxlu0vb/test_smartpos.db
+Database siap: /tmp/tmpbcks38k3/test_smartpos.db
+Database siap: /tmp/tmp8tjlahks/test_smartpos.db
+Database siap: /tmp/tmp8k24g5ht/test_smartpos.db
+Database siap: /tmp/tmpojquipqa/test_smartpos.db
+Database siap: /tmp/tmp1adfw06j/test_smartpos.db
+Database siap: /tmp/tmp0ly8d18q/test_smartpos.db
+Database siap: /tmp/tmp0ly8d18q/test_smartpos.db
+Database siap: /tmp/tmp0ly8d18q/test_smartpos.db

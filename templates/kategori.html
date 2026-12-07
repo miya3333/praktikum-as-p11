@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">INVENTARIS</span><h1>Kategori</h1><p>Kelompokkan produk agar lebih mudah dikelola.</p></section>
+<section class="content-grid category-grid">
+  <article class="panel form-panel"><div class="panel-heading"><div><h2>Tambah Kategori</h2><p>Buat kelompok produk baru.</p></div></div><form method="post" action="{{ url_for('kategori_tambah') }}" class="stack-form"><label class="field"><span>Nama Kategori</span><input name="nama_kategori" required maxlength="80" placeholder="Contoh: Perlengkapan"></label><button class="button button-primary" type="submit">Tambah Kategori</button></form></article>
+  <article class="panel"><div class="panel-heading"><div><h2>Daftar Kategori</h2><p>{{ categories|length }} kategori terdaftar</p></div></div>
+    {% if categories %}<div class="table-wrap"><table><thead><tr><th>Nama Kategori</th><th class="text-center">Jumlah Produk</th><th class="text-right">Aksi</th></tr></thead><tbody>{% for c in categories %}<tr><td><form class="inline-edit" method="post" action="{{ url_for('kategori_edit', category_id=c.id) }}"><input aria-label="Nama kategori" name="nama_kategori" required value="{{ c.nama_kategori }}"><button class="button button-small button-outline" type="submit">Simpan</button></form></td><td class="text-center">{{ c.jumlah_produk }}</td><td class="text-right"><form method="post" action="{{ url_for('kategori_hapus', category_id=c.id) }}" data-confirm="Hapus kategori {{ c.nama_kategori }}? Kategori yang masih digunakan produk tidak dapat dihapus."><button class="button button-small button-danger-light" type="submit">Hapus</button></form></td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="empty-state compact"><strong>Belum ada kategori</strong><p>Tambahkan kategori pertama untuk memulai.</p></div>{% endif %}
+  </article>
+</section>
+{% endblock %}

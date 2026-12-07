@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">INVENTARIS</span><h1>{{ 'Edit Produk' if product else 'Tambah Produk' }}</h1><p>{{ 'Perbarui informasi produk yang dipilih.' if product else 'Masukkan informasi produk baru ke dalam katalog.' }}</p></section>
+<section class="panel form-panel">
+  <form method="post" class="form-grid">
+    <label class="field"><span>Kode Produk</span><input name="kode_produk" required maxlength="40" value="{{ form_data.get('kode_produk', product.kode_produk if product else '') }}" {% if product %}readonly{% endif %} placeholder="Contoh: PRD016">{% if product %}<small>Kode produk tidak dapat diubah.</small>{% endif %}</label>
+    <label class="field"><span>Nama Produk</span><input name="nama_produk" required maxlength="120" value="{{ form_data.get('nama_produk', product.nama_produk if product else '') }}" placeholder="Nama produk"></label>
+    <label class="field"><span>Kategori</span><select name="kategori_id" required><option value="">Pilih kategori</option>{% for c in categories %}<option value="{{ c.id }}" {% if form_data.get('kategori_id', product.kategori_id|string if product else '') == c.id|string %}selected{% endif %}>{{ c.nama_kategori }}</option>{% endfor %}</select></label>
+    <label class="field"><span>Harga (Rupiah)</span><input type="number" name="harga" min="0" required value="{{ form_data.get('harga', product.harga if product else '') }}" placeholder="Contoh: 15000"><small>Harga disimpan sebagai INTEGER Rupiah.</small></label>
+    <label class="field"><span>Stok</span><input type="number" name="stok" min="0" required value="{{ form_data.get('stok', product.stok if product else '') }}" placeholder="Jumlah stok"></label>
+    <div class="form-actions"><button class="button button-primary" type="submit">Simpan Produk</button><a class="button button-light" href="{{ url_for('produk') }}">Batal</a></div>
+  </form>
+</section>
+{% endblock %}

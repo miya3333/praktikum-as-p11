@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading heading-row print-hidden"><div><span class="eyebrow">PENJUALAN</span><h1>Detail Transaksi</h1><p>Rincian barang dan pembayaran.</p></div><div class="heading-actions"><a class="button button-light" href="{{ url_for('transaksi') }}">Kembali</a><button class="button button-primary" type="button" onclick="window.print()">Cetak Struk</button></div></section>
+<article class="panel receipt-panel"><div class="receipt-head"><div class="receipt-brand"><span class="brand-mark">S</span><span><strong>SmartPOS</strong><small>BUKTI TRANSAKSI</small></span></div><div class="receipt-meta"><strong>{{ transaction.kode_transaksi }}</strong><span>{{ transaction.tanggal_transaksi }}</span></div></div>
+  <div class="receipt-divider"></div><div class="table-wrap"><table><thead><tr><th>Produk</th><th class="text-right">Harga</th><th class="text-center">Jumlah</th><th class="text-right">Subtotal</th></tr></thead><tbody>{% for d in details %}<tr><td><strong>{{ d.nama_produk }}</strong><small class="table-subtext">{{ d.kode_produk }}</small></td><td class="text-right">{{ d.harga_satuan|rupiah }}</td><td class="text-center">{{ d.jumlah }}</td><td class="text-right">{{ d.subtotal|rupiah }}</td></tr>{% endfor %}</tbody></table></div>
+  <div class="receipt-totals"><div><span>Total Belanja</span><strong>{{ transaction.total_harga|rupiah }}</strong></div><div><span>Jumlah Bayar</span><strong>{{ transaction.jumlah_bayar|rupiah }}</strong></div><div class="receipt-change"><span>Kembalian</span><strong>{{ transaction.kembalian|rupiah }}</strong></div></div><p class="receipt-thanks">Terima kasih telah berbelanja.</p>
+</article>
+{% endblock %}

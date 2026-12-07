@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3f">
+  <title>{{ title or 'SmartPOS' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <span class="brand-mark">S</span>
+        <span><strong>SmartPOS</strong><small>POINT OF SALE</small></span>
+      </a>
+      <div class="sidebar-caption">MENU UTAMA</div>
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a class="nav-link {% if request.endpoint in ['kasir', 'checkout'] %}active{% endif %}" href="{{ url_for('kasir') }}"><span class="nav-icon">＋</span>Kasir</a>
+        <a class="nav-link {% if request.endpoint in ['produk', 'produk_tambah', 'produk_edit'] %}active{% endif %}" href="{{ url_for('produk') }}"><span class="nav-icon">▤</span>Produk</a>
+        <a class="nav-link {% if request.endpoint in ['kategori', 'kategori_tambah', 'kategori_edit'] %}active{% endif %}" href="{{ url_for('kategori') }}"><span class="nav-icon">◇</span>Kategori</a>
+        <a class="nav-link {% if request.endpoint in ['transaksi', 'transaksi_detail', 'export_excel'] %}active{% endif %}" href="{{ url_for('transaksi') }}"><span class="nav-icon">◷</span>Riwayat Transaksi</a>
+        <a class="nav-link backup-link {% if request.endpoint in ['backup', 'backup_create', 'backup_download'] %}active{% endif %}" href="{{ url_for('backup') }}"><span class="nav-icon">▣</span>Backup Database</a>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span>Database lokal aktif<small>Flask · SQLite</small></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div><span class="topbar-eyebrow">SISTEM MANAJEMEN TOKO</span><strong>Smart Point of Sale</strong></div>
+        <div class="topbar-right"><span class="local-badge">MODE LOKAL</span><span class="user-avatar">A</span></div>
+      </header>
+      <section class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-stack" aria-live="polite">
+              {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}" role="status">
+                  <span>{{ message }}</span>
+                  <button type="button" class="flash-close" aria-label="Tutup pesan">×</button>
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="page-footer"><span>SmartPOS · Aplikasi Praktikum Automation System</span><span>Flask + SQLite</span></footer>
+    </main>
+  </div>
+  <div class="confirm-overlay" id="confirm-overlay" hidden>
+    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="confirm-symbol">!</div>
+      <h3 id="confirm-title">Konfirmasi tindakan</h3>
+      <p id="confirm-message">Apakah tindakan ini ingin dilanjutkan?</p>
+      <div class="confirm-actions"><button type="button" class="button button-light" id="confirm-cancel">Batal</button><button type="button" class="button button-danger" id="confirm-accept">Ya, lanjutkan</button></div>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

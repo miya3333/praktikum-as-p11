@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading"><span class="eyebrow">PENJUALAN</span><h1>Kasir</h1><p>Pilih produk, atur jumlah pembelian, dan selesaikan transaksi.</p></section>
+<form method="post" action="{{ url_for('checkout') }}" id="checkout-form">
+  <input type="hidden" name="items" id="cart-data">
+  <section class="content-grid cashier-grid">
+    <article class="panel product-picker"><div class="panel-heading"><div><h2>Pilih Produk</h2><p>{{ products|length }} produk tersedia untuk dijual</p></div><span class="panel-tag">KATALOG</span></div>
+      {% if products %}<div class="cashier-products">{% for p in products %}<button type="button" class="product-choice" data-id="{{ p.id }}" data-name="{{ p.nama_produk }}" data-price="{{ p.harga }}" data-stock="{{ p.stok }}"><span class="choice-icon">{{ p.nama_produk[:1]|upper }}</span><span class="choice-details"><strong>{{ p.nama_produk }}</strong><small>{{ p.kode_produk }} · Stok {{ p.stok }}</small><b>{{ p.harga|rupiah }}</b></span><span class="choice-add">＋</span></button>{% endfor %}</div>
+      {% else %}<div class="empty-state"><strong>Tidak ada produk tersedia</strong><p>Pastikan produk memiliki stok lebih dari nol.</p><a class="button button-light" href="{{ url_for('produk') }}">Kelola Produk</a></div>{% endif %}
+    </article>
+    <aside class="panel cart-panel"><div class="panel-heading"><div><h2>Keranjang</h2><p id="cart-count">0 item dipilih</p></div><span class="cart-symbol">▣</span></div>
+      <div id="cart-items" class="cart-items"><div class="cart-empty"><span>▤</span><strong>Keranjang masih kosong</strong><small>Pilih produk untuk memulai transaksi.</small></div></div>
+      <div class="cart-summary"><div><span>Subtotal</span><strong id="cart-total">Rp0</strong></div><label class="field"><span>Jumlah Bayar (Rupiah)</span><input type="number" min="0" name="jumlah_bayar" id="payment" required placeholder="Masukkan nominal pembayaran"></label><div class="change-line"><span>Perkiraan Kembalian</span><strong id="change-total">Rp0</strong></div></div>
+      <div id="checkout-feedback" class="inline-alert alert-warning" hidden></div>
+      <button class="button button-primary button-full" id="checkout-button" type="submit" disabled>Simpan Transaksi</button>
+    </aside>
+  </section>
+</form>
+{% endblock %}

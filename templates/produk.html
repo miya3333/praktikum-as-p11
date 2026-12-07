@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading heading-row"><div><span class="eyebrow">INVENTARIS</span><h1>Produk</h1><p>Kelola katalog, harga, dan ketersediaan stok produk.</p></div><a class="button button-primary" href="{{ url_for('produk_tambah') }}"><span>＋</span> Tambah Produk</a></section>
+
+<section class="panel filter-panel">
+  <div class="panel-heading filter-heading"><div><h2>Filter Produk</h2><p>Gabungkan pencarian, kategori, stok, dan rentang harga.</p></div><span class="filter-mark">⌕</span></div>
+  <form method="get" class="filter-form">
+    <label class="field field-search"><span>Cari produk</span><input type="search" name="q" value="{{ q }}" placeholder="Kode atau nama produk"></label>
+    <label class="field"><span>Kategori</span><select name="kategori"><option value="">Semua kategori</option>{% for c in categories %}<option value="{{ c.id }}" {% if selected_category == c.id|string %}selected{% endif %}>{{ c.nama_kategori }}</option>{% endfor %}</select></label>
+    <label class="field"><span>Harga minimum (Rp)</span><input type="number" min="0" name="harga_min" value="{{ harga_min }}" placeholder="Contoh: 5000"></label>
+    <label class="field"><span>Harga maksimum (Rp)</span><input type="number" min="0" name="harga_maks" value="{{ harga_maks }}" placeholder="Contoh: 100000"></label>
+    <label class="field"><span>Urutkan</span><select name="sort"><option value="nama" {% if sort == 'nama' %}selected{% endif %}>Nama produk</option><option value="harga_asc" {% if sort == 'harga_asc' %}selected{% endif %}>Harga terendah</option><option value="harga_desc" {% if sort == 'harga_desc' %}selected{% endif %}>Harga tertinggi</option><option value="stok" {% if sort == 'stok' %}selected{% endif %}>Stok terendah</option></select></label>
+    <label class="check-field"><input type="checkbox" name="stok_rendah" value="on" {% if low %}checked{% endif %}><span>Stok rendah (≤ 5)</span></label>
+    <div class="filter-actions"><button class="button button-primary" type="submit">Terapkan Filter</button><a class="button button-light" href="{{ url_for('produk') }}">Reset</a></div>
+  </form>
+  {% if price_error %}<div class="inline-alert alert-danger">{{ price_error }}</div>{% endif %}
+</section>
+
+<section class="panel panel-spaced">
+  <div class="panel-heading"><div><h2>Daftar Produk</h2><p>{{ products|length }} produk ditemukan</p></div><span class="panel-tag">KATALOG</span></div>
+  {% if products %}<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Nama Produk</th><th>Kategori</th><th class="text-right">Harga</th><th class="text-center">Stok</th><th class="text-right">Aksi</th></tr></thead><tbody>
+  {% for p in products %}<tr><td><span class="code-label">{{ p.kode_produk }}</span></td><td><strong>{{ p.nama_produk }}</strong></td><td><span class="category-label">{{ p.nama_kategori }}</span></td><td class="text-right">{{ p.harga|rupiah }}</td><td class="text-center"><span class="stock-pill {% if p.stok <= 5 %}stock-empty{% endif %}">{{ p.stok }}</span></td><td class="text-right"><div class="action-group"><a class="button button-small button-outline" href="{{ url_for('produk_edit', product_id=p.id) }}">Edit</a><form method="post" action="{{ url_for('produk_hapus', product_id=p.id) }}" data-confirm="Hapus produk {{ p.nama_produk }}? Produk yang sudah memiliki riwayat transaksi tidak dapat dihapus."><button class="button button-small button-danger-light" type="submit">Hapus</button></form></div></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">⌕</span><strong>Produk tidak ditemukan</strong><p>Ubah kata kunci atau rentang filter, lalu coba kembali.</p><a class="button button-light" href="{{ url_for('produk') }}">Hapus semua filter</a></div>{% endif %}
+</section>
+{% endblock %}

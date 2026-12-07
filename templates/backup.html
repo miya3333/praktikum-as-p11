@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-heading heading-row"><div><span class="eyebrow">PERLINDUNGAN DATA</span><h1>Backup Database</h1><p>Buat dan unduh salinan database SQLite SmartPOS.</p></div><form method="post" action="{{ url_for('backup_create') }}"><button class="button button-primary" type="submit"><span>＋</span> Buat Backup</button></form></section>
+<section class="info-banner"><span class="info-symbol">i</span><p>Backup dibuat menggunakan <code>sqlite3.Connection.backup()</code> agar salinan database konsisten. Simpan file backup di lokasi terpisah dari komputer utama.</p></section>
+<section class="panel panel-spaced"><div class="panel-heading"><div><h2>Riwayat Backup</h2><p>{{ files|length }} file backup tersedia</p></div><span class="panel-tag">DATABASE</span></div>
+{% if files %}<div class="table-wrap"><table><thead><tr><th>Nama File</th><th>Tanggal Dibuat</th><th>Ukuran</th><th class="text-right">Aksi</th></tr></thead><tbody>{% for f in files %}<tr><td><div class="file-name"><span class="file-icon">DB</span><strong>{{ f.name }}</strong></div></td><td>{{ f.created_at }}</td><td>{{ f.size_kb }} KB</td><td class="text-right"><a class="button button-small button-outline" href="{{ url_for('backup_download', filename=f.name) }}">Unduh</a></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="empty-state"><span class="empty-icon">▣</span><strong>Belum ada file backup</strong><p>Buat backup pertama untuk menyimpan salinan database.</p></div>{% endif %}</section>
+{% endblock %}
