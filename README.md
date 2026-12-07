@@ -8,8 +8,12 @@ SmartPOS adalah aplikasi Point of Sale (POS) sederhana untuk mengelola kategori,
 | ------------- | ----------------- |
 | Nama aplikasi | SmartPOS          |
 | Mata kuliah   | Automation System |
-| Nama          | Aldi Hermansyah   |
-| NIM           | 312310200         |
+
+| Nama             | NIM       |
+| ---------------- | --------- |
+| Aldi Hermansyah  | 312310200 |
+| Andrian Lusmana  | 312310199 |
+| Dzikry Eza Yusuf | 312310731 |
 
 ## 2. Teknologi dan Ketentuan Teknis
 
@@ -37,11 +41,11 @@ SmartPOS adalah aplikasi Point of Sale (POS) sederhana untuk mengelola kategori,
 
 ### Tiga pengembangan tambahan
 
-| No. | Pengembangan                            | Implementasi                                                                                                                                                                                                    |
-| --- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No. | Pengembangan                            | Implementasi                                                                                                                                                                                                |
+| --- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Filter produk berdasarkan rentang harga | Halaman Produk menerima harga minimum dan maksimum. Kondisi SQL menggunakan `p.harga >= ?` dan `p.harga <= ?`, dengan validasi bilangan nonnegatif serta pemeriksaan harga minimum tidak melebihi maksimum. |
-| 2   | Lima produk terlaris                    | Dashboard menghitung total jumlah terjual dengan `SUM(d.jumlah)`, `GROUP BY`, `ORDER BY`, dan `LIMIT 5`. `LEFT JOIN` membuat produk yang belum terjual tetap dapat ditampilkan dengan total nol.      |
-| 3   | Rekap penjualan per produk pada Excel   | Export Excel memiliki worksheet tambahan **Rekap per Produk** berisi nama produk, total unit terjual, dan total pendapatan. Rekap mengikuti filter transaksi yang sedang dipilih.                         |
+| 2   | Lima produk terlaris                    | Dashboard menghitung total jumlah terjual dengan `SUM(d.jumlah)`, `GROUP BY`, `ORDER BY`, dan `LIMIT 5`. `LEFT JOIN` membuat produk yang belum terjual tetap dapat ditampilkan dengan total nol.            |
+| 3   | Rekap penjualan per produk pada Excel   | Export Excel memiliki worksheet tambahan **Rekap per Produk** berisi nama produk, total unit terjual, dan total pendapatan. Rekap mengikuti filter transaksi yang sedang dipilih.                           |
 
 ### Pengembangan tampilan dan pengalaman pengguna
 
@@ -91,8 +95,8 @@ SmartPOS_Final/
 
 ## 5. Struktur Database dan Relasi
 
-| Tabel                | Fungsi                                                                                           |
-| -------------------- | ------------------------------------------------------------------------------------------------ |
+| Tabel              | Fungsi                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
 | `kategori`         | Menyimpan kategori produk.                                                                       |
 | `produk`           | Menyimpan kode, nama, kategori, harga, dan stok produk.                                          |
 | `transaksi`        | Menyimpan kode transaksi, tanggal, total, pembayaran, dan kembalian.                             |
@@ -219,8 +223,8 @@ Pengujian otomatis mencakup seed berulang, akses menu utama, CRUD, kode duplikat
 
 Screenshot antarmuka dan ringkasan hasil pengujian disimpan pada folder `dokumentasi/`.
 
-| File screenshot              | Isi                                           |
-| ---------------------------- | --------------------------------------------- |
+| File screenshot            | Isi                                           |
+| -------------------------- | --------------------------------------------- |
 | `01_dashboard.png`         | Dashboard dan lima produk terlaris            |
 | `02_filter_harga.png`      | Form filter rentang harga dan hasil pencarian |
 | `03_kasir_keranjang.png`   | Kasir dengan beberapa produk di keranjang     |
@@ -260,10 +264,10 @@ Aplikasi perlu memiliki autentikasi dan role kasir/admin, pencatatan pengguna pa
 
 ## 11. Kendala dan Solusi
 
-| Kendala                                      | Solusi                                                                                                            |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Kode produk duplikat                         | Constraint `UNIQUE` pada `kode_produk` dan penanganan `sqlite3.IntegrityError`.                             |
+| Kendala                                      | Solusi                                                                                                        |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Kode produk duplikat                         | Constraint `UNIQUE` pada `kode_produk` dan penanganan `sqlite3.IntegrityError`.                               |
 | Stok dapat berubah ketika checkout           | Stok diperiksa ulang di backend setelah `BEGIN IMMEDIATE`, lalu dikurangi dengan query bersyarat `stok >= ?`. |
-| Proses transaksi gagal di tengah jalan       | `rollback()` membatalkan header transaksi, detail, dan perubahan stok yang belum di-commit.                     |
-| Harga produk dapat berubah setelah transaksi | Nama dan harga disimpan sebagai snapshot pada `detail_transaksi`.                                               |
-| Laporan sulit dianalisis per produk          | Ditambahkan worksheet **Rekap per Produk** pada file Excel.                                                 |
+| Proses transaksi gagal di tengah jalan       | `rollback()` membatalkan header transaksi, detail, dan perubahan stok yang belum di-commit.                   |
+| Harga produk dapat berubah setelah transaksi | Nama dan harga disimpan sebagai snapshot pada `detail_transaksi`.                                             |
+| Laporan sulit dianalisis per produk          | Ditambahkan worksheet **Rekap per Produk** pada file Excel.                                                   |
